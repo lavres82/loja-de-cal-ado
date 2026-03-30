@@ -7,13 +7,16 @@ import { ProductDetailPage } from './pages/ProductDetailPage';
 import { CartPage } from './pages/CartPage';
 import { LoginPage } from './pages/LoginPage';
 import { SignUpPage } from './pages/SignUpPage';
-import { Layout } from './components/Layout';
+import { RootLayout } from './layouts/RootLayout';
+import { ErrorPage } from './components/ErrorPage';
 
-export const router = createBrowserRouter([
-  {
-    path: '/',
-    element: <Layout />,
-    children: [
+export const router = createBrowserRouter(
+  [
+    {
+      path: '/',
+      element: <RootLayout />,
+      errorElement: <ErrorPage />,
+      children: [
       {
         index: true,
         element: <HomePage />
@@ -45,7 +48,13 @@ export const router = createBrowserRouter([
       {
         path: 'cadastre-se',
         element: <SignUpPage />
+      },
+      {
+        path: '*',
+        element: <ErrorPage />
       }
     ]
   }
-]);
+], {
+  basename: import.meta.env.BASE_URL,
+});
